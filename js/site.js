@@ -93,6 +93,31 @@ let findme_boundingBox = null;
 // Bounding box around map
 let circleBoundsVisible = true;
 
+// When an address search only finds something coarse (a street, a town, a
+// whole city -- anything without a house number), this holds the point the
+// geocoder returned so we can insist the marker is moved off it. Notes left
+// sitting on a city's centre point are useless to mappers and pile up by the
+// hundred (e.g. on Tehran's place node). null means the marker's position is
+// already precise (house-number match, #zoom/lat/lon link, or edit mode).
+let coarseSearchLatLng = null;
+const MIN_MARKER_MOVE_METERS = 20;
+
+// markerIsPrecise returns false while the marker is still (nearly) on the
+// point of a coarse search result.
+function markerIsPrecise() {
+  if (findme_marker === null || activeMarkerLatLng === null) return false;
+  if (coarseSearchLatLng === null) return true;
+  return findme_map.distance(findme_marker.getLatLng(), coarseSearchLatLng) > MIN_MARKER_MOVE_METERS;
+}
+
+// updateContinueForMarker enables or disables moving on to step 2 depending
+// on whether the marker has been placed precisely.
+function updateContinueForMarker() {
+  const ok = markerIsPrecise();
+  $('#step2').toggleClass('disabled', !ok);
+  setContinueEnabled(ok);
+}
+
 // A link like onosm.org/#17/14.50479/121.06624 (zoom/lat/lon) pre-positions
 // the marker so e.g. a mapper can send a business owner a link that skips
 // the address search. https://github.com/osmlab/onosm.org/issues/85
@@ -202,9 +227,9 @@ function loadElementForEditing(type, id) {
           // values where the element actually has them.
           prefillFromTags(editContext.tags);
 
-          $('#step2').removeClass("disabled");
-          $('.step-2 a').attr('href', '#details');
-          setContinueEnabled(true);
+          // The element's own position is exact.
+          coarseSearchLatLng = null;
+          updateContinueForMarker();
 
           location.hash = '#details';
         });
@@ -387,9 +412,8 @@ function showLinkedLocation(lat, lon, zoom) {
       // The linked point is already exact, so unlike a searched address
       // (which may need the marker dragged onto the right building first)
       // the user can continue right away.
-      $('#step2').removeClass("disabled");
-      $('.step-2 a').attr('href', '#details');
-      setContinueEnabled(true);
+      coarseSearchLatLng = null;
+      updateContinueForMarker();
     })
     .catch(() => {
       // Nothing to reverse geocode there (open water etc.) -- just center
@@ -528,6 +552,7 @@ function showFoundAddress(foundAddress, zoom) {
           // save new valid marker position
           findme_marker.setLatLng(userEventCoordinates);
           activeMarkerLatLng = findme_marker.getLatLng();
+          updateContinueForMarker();
         }
 
         return;
@@ -569,9 +594,6 @@ function showFoundAddress(foundAddress, zoom) {
 
           $("#map-information").html(manualPosition);
           $("#map-information").show();
-          $('.step-2 a').attr('href', '#details');
-          $('#step2').removeClass("disabled");
-          setContinueEnabled(true);
         })
 
         .catch(err => {
@@ -598,6 +620,10 @@ function showFoundAddress(foundAddress, zoom) {
           findme_marker.setLatLng(finalMarkerPositionLatLng);
           activeMarkerLatLng = findme_marker.getLatLng();
 
+          // Only allow continuing if the marker actually ended up somewhere
+          // other than the coarse search point (a drag can be reverted).
+          updateContinueForMarker();
+
           // recenter map on original search location to deter map drifting too much
           findme_map.panTo(activeMarkerLatLng);
         });
@@ -610,6 +636,14 @@ function showFoundAddress(foundAddress, zoom) {
 
   // start saving previous marker location
   activeMarkerLatLng = findme_marker.getLatLng();
+
+  // A result without a house number only tells us roughly where the business
+  // is, so the user has to move the marker before continuing. Callers that
+  // know the position is exact (location links, edit mode) clear this again.
+  coarseSearchLatLng = foundAddress.address && foundAddress.address.house_number
+    ? null
+    : L.latLng(activeMarkerLatLng);
+  updateContinueForMarker();
 
   // delete previously created geo-fencing regions
   if (findme_boundingBox != null) {
@@ -682,12 +716,11 @@ function updateAddressInfo(chosen_place) {
   if (!chosen_place.address.house_number) {
     $("#map-information").append('<hr> <i class="twa twa-warning"></i> ' + i18n.t('step1.nohousenumber'));
   } else {
-    $('#step2').removeClass("disabled");
-    $('.step-2 a').attr('href', '#details');
-    setContinueEnabled(true);
     $("#address").addClass("is-valid");
     $("#address").removeClass("is-invalid");
   }
+  // Whether the user may continue is decided in showFoundAddress() once the
+  // marker is in place (see updateContinueForMarker()).
 
 }
 
@@ -861,8 +894,9 @@ function getLatLng(locationLatLng) {
 $(window).on('hashchange', function () {
   if (location.hash == '#details') {
     // check if marker location was set
-    if (activeMarkerLatLng == null) {
+    if (!markerIsPrecise()) {
       location.hash = '';
+      return;
     }
 
     $('#collect-data-step').removeClass('d-none');
@@ -1048,7 +1082,7 @@ function hasMinimumData() {
 // checked again immediately before a note is submitted.
 // https://github.com/osmlab/onosm.org/issues/103
 function hasValidLocation() {
-  return findme_marker !== null && activeMarkerLatLng !== null;
+  return markerIsPrecise();
 }
 
 $("#collect-data-done").click(function (event) {
