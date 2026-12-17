@@ -79,7 +79,7 @@
   },
   "step3": {
     "title": "Valmis",
-    "row1": "<strong>Kiitos!</strong> Joku OpenStreetMap:n käyttäjistä lisännee tietosi kartalle piakkoin.",
+    "row1": "<strong>Kiitos!</strong> Huomautuksesi on nyt julkisesti OpenStreetMapissa. OpenStreetMapia kartoittavat vapaaehtoiset, joten ei ole takeita siitä, milloin tai lisääkö kukaan yritystäsi kartalle &mdash; joillain alueilla huomautukset odottavat pitkään.",
     "row2": "Näet luodun ilmoituksen ja voit seurata päivityksiä siihen tästä linkistä:",
     "row3": "Voit myös lisätä itse tietoja <a href=\"http://openstreetmap.org/edit\">muokkaamalla OpenStreetMap:n karttaa</a> suoraan selaimessa.",
     "row4": "Haluatko lisätä toisen ilmoituksen?",

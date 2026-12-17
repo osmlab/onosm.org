@@ -74,7 +74,7 @@
   },
   "step3": {
     "title": "Kész",
-    "row1": "<strong>Köszönjük!</strong> Egy önkéntes OpenStreetMap-szerkesztő rövidesen elhelyezi az adataidat a térképen.",
+    "row1": "<strong>Köszönjük!</strong> A jegyzeted most már nyilvánosan látható az OpenStreetMapen. Az OpenStreetMapet önkéntesek szerkesztik, ezért nem garantált, hogy mikor, vagy egyáltalán felkerül-e a vállalkozásod a térképre &mdash; egyes helyeken a jegyzetek sokáig várnak.",
     "row2": "Az általad újonnan létrehozott jegyzetet és a hozzá tartozó frissítéseket megtekintheted itt:",
     "row3": "Tudtad-e, hogy akár magad is felrajzolhatod az adataidat a térképre, és így elkerülheted a várakozást? Az <a href='https://www.openstreetmap.org/edit/'>OpenStreetMap szerkesztését elkezdheted egyszerűen akár a böngésződből is</a>.",
     "row4": "Készítesz egy újabb jegyzetet?",
