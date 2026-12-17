@@ -77,7 +77,7 @@
   },
   "step3": {
     "title": "Terminar",
-    "row1": "<strong>¡Gracias!</strong> Un voluntario de OpenStreetMap agregará sus datos al mapa pronto.",
+    "row1": "<strong>¡Gracias!</strong> Su nota ya es pública en OpenStreetMap. OpenStreetMap lo mapean voluntarios, así que no hay garantía de cuándo, ni de si, alguien agregará su negocio &mdash; en algunos lugares las notas esperan mucho tiempo.",
     "row2": "Puede ver la nota recién creada y estar atento a las actualizaciones en este enlace:",
     "row3": "¿Sabía que puede agregar sus propios datos al mapa y saltarte la espera? Es muy fácil comenzar <a href=\"http://openstreetmap.org/edit\">editando OpenStreetMap</a> en su navegador.",
     "row4": "¿Quiere agregar otra nota?",

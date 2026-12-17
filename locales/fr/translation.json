@@ -78,7 +78,7 @@
   },
   "step3": {
     "title": "Terminé",
-    "row1": "<strong>Merci!</strong> Les informations sont enregistrées et un bénévole OpenStreetMap ajoutera les données correspondantes sur la carte prochainement.",
+    "row1": "<strong>Merci !</strong> Votre note est désormais publique sur OpenStreetMap. OpenStreetMap est cartographié par des bénévoles : rien ne garantit quand, ni même si, quelqu'un ajoutera votre établissement &mdash; à certains endroits, les notes attendent longtemps.",
     "row2": "Vous pouvez voir la note fraîchement générée et d'éventuelles réponses à ce lien:",
     "row3": "Savez-vous que vous pouvez également ajouter vous-même les données, sans attendre l'intervention d'un bénévole? Vous pouvez <a href=\"http://openstreetmap.org/edit\">éditer OpenStreetMap</a> simplement, directement depuis votre navigateur.",
     "row4": "Voulez-vous ajouter une autre note pour un nouvel établissement?",

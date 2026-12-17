@@ -75,7 +75,7 @@
   },
   "step3": {
     "title": "Done",
-    "row1": "<strong>Thanks!</strong> An OpenStreetMap volunteer will add your data to the map soon.",
+    "row1": "<strong>Thanks!</strong> Your note is now public on OpenStreetMap. OpenStreetMap is mapped by volunteers, so there is no guarantee when, or whether, someone will add your business &mdash; in some places notes wait a long time.",
     "row2": "You can see the newly created note and watch for updates at this link:",
     "row3": "Did you know you can add your own data to the map and skip the wait? It's very easy to get started <a href=\"http://openstreetmap.org/edit\">editing OSM</a> in your browser.",
     "row4": "Do you want to add another note?",
